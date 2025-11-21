@@ -1799,6 +1799,7 @@ testResult_t run() {
   PRINT("#\n");
   PRINT("# Collective test concluded: %s\n", program_invocation_short_name);
 #ifdef MPI_SUPPORT
+  MPI_Barrier(MPI_COMM_WORLD);
   MPI_Comm_free(&mpi_comm);
   MPI_Finalize();
 #endif
